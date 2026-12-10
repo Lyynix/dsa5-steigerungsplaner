@@ -15,24 +15,6 @@ import RequestController from './requests/controller.js';
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
-/**
- * The plan's sections in a fixed order (the planner tab lists them as they were first planned), see
- * PlannerController.sectionFor. Anything else goes after them.
- */
-const SECTION_ORDER = [
-  'characteristics',
-  'points',
-  'skill-body',
-  'skill-social',
-  'skill-nature',
-  'skill-knowledge',
-  'skill-trade',
-  'combat',
-  'magic',
-  'religion',
-  'other',
-];
-
 /** The overview window. There's only one. */
 export default class PlannerOverview extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
@@ -242,25 +224,20 @@ export default class PlannerOverview extends HandlebarsApplicationMixin(Applicat
         });
       }
 
-      // The plan in the planner tab's sections: queued steps per target as start → end, sorted by
-      // name. Then what's planned to be requested from the catalog, sorted like in the tab - here
-      // the GM does see a spell's wanted FW, approving only leaves it out.
-      const order = (id) => (SECTION_ORDER.includes(id) ? SECTION_ORDER.indexOf(id) : SECTION_ORDER.length);
-      const sections = PlannerTab.buildSections(actor)
-        .sort((a, b) => order(a.id) - order(b.id))
-        .map((section) => ({
-          label: section.label,
-          cssClass: section.cssClass,
-          entries: section.groups
-            .map((group) => ({
-              img: group.icon,
-              label: group.label,
-              detail: `${group.steps[0].from} » ${group.steps[group.steps.length - 1].to}`,
-              cost: `${group.totalCost} AP`,
-              limit: group.limit,
-            }))
-            .sort((a, b) => a.label.localeCompare(b.label, game.i18n.lang)),
-        }));
+      // The plan in the planner tab's sections and order: queued steps per target as start → end.
+      // Then what's planned to be requested from the catalog, sorted like in the tab - here the GM
+      // does see a spell's wanted FW, approving only leaves it out.
+      const sections = PlannerTab.buildSections(actor).map((section) => ({
+        label: section.label,
+        cssClass: section.cssClass,
+        entries: section.groups.map((group) => ({
+          img: group.icon,
+          label: group.label,
+          detail: `${group.steps[0].from} » ${group.steps[group.steps.length - 1].to}`,
+          cost: `${group.totalCost} AP`,
+          limit: group.limit,
+        })),
+      }));
 
       const catalog = [];
       const notRequested = requests

@@ -4,6 +4,9 @@ Alle wichtigen Änderungen am Steigerungsplaner. Das Format orientiert sich an [
 
 ## Unveröffentlicht
 
+### Geändert
+- **Gleiche Reihenfolge überall:** Der Planer-Tab zeigt die Abschnitte jetzt in derselben festen Reihenfolge wie „Wert planen“ und die SL-Übersicht, statt in der Reihenfolge, in der geplant wurde. Darin stehen Eigenschaften und Basiswerte wie auf dem Charakterbogen, alles andere alphabetisch ([#56](https://github.com/Lyynix/dsa5-steigerungsplaner/issues/56)).
+
 ## 14.0.0 – 2026-10-11
 
 ### Hinzugefügt

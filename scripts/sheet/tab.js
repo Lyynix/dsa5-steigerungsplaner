@@ -25,8 +25,8 @@ export default class PlannerTab {
 
   /**
    * The plan's targets grouped by section (attributes, body skills, combat techniques, ...), each
-   * with its icon and its steps marked for affordability and maximum. Sections come in the order
-   * their first target was planned.
+   * with its icon and its steps marked for affordability and maximum. Sections in the sheet's order,
+   * the targets in them too, see PlannerController.compareTargets.
    * @param {Actor} actor
    * @returns {object[]} The sections, each with its groups and total cost.
    */
@@ -47,7 +47,9 @@ export default class PlannerTab {
       s.totalCost += group.totalCost;
     }
 
-    return Array.from(sections.values());
+    const sorted = Array.from(sections.values()).sort((a, b) => PlannerController.sectionRank(a.id) - PlannerController.sectionRank(b.id));
+    for (const section of sorted) section.groups.sort((a, b) => PlannerController.compareTargets(actor, a, b));
+    return sorted;
   }
 
   /**
