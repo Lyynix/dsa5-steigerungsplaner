@@ -4,6 +4,9 @@ Alle wichtigen Änderungen am Steigerungsplaner. Das Format orientiert sich an [
 
 ## Unveröffentlicht
 
+### Hinzugefügt
+- **Namen im Planer-Tab klickbar:** Ein Klick auf den Namen eines geplanten Talents, Zaubers, einer Liturgie oder Kampftechnik öffnet das Item des Charakters, bei Einträgen aus dem Katalog das Item aus dem Kompendium. So lassen sich Beschreibung und Voraussetzungen nachlesen, ohne in der Bibliothek zu suchen ([#60](https://github.com/Lyynix/dsa5-steigerungsplaner/issues/60)).
+
 ### Geändert
 - **Gleiche Reihenfolge überall:** Der Planer-Tab zeigt die Abschnitte jetzt in derselben festen Reihenfolge wie „Wert planen“ und die SL-Übersicht, statt in der Reihenfolge, in der geplant wurde. Darin stehen Eigenschaften und Basiswerte wie auf dem Charakterbogen, alles andere alphabetisch ([#56](https://github.com/Lyynix/dsa5-steigerungsplaner/issues/56)).
 

@@ -29,7 +29,7 @@ Wird ein Wert direkt gesetzt (Strg+Enter oder mit ausgeschalteter Einstellung), 
 
 ## Im Steigerungsplaner-Tab
 
-Oben steht, wie viele AP **frei** und wie viele schon **verplant** sind. Darunter alle geplanten Schritte, in Abschnitten wie auf dem Charakterbogen (Eigenschaften, Basiswerte, Körper-, Gesellschafts-, Natur-, Wissens- und Handwerkstalente, Kampftechniken, Zauber, Liturgien, Sonstige). Eigenschaften und Basiswerte stehen darin wie auf dem Bogen, alles andere alphabetisch.
+Oben steht, wie viele AP **frei** und wie viele schon **verplant** sind. Darunter alle geplanten Schritte, in Abschnitten wie auf dem Charakterbogen (Eigenschaften, Basiswerte, Körper-, Gesellschafts-, Natur-, Wissens- und Handwerkstalente, Kampftechniken, Zauber, Liturgien, Sonstige). Eigenschaften und Basiswerte stehen darin wie auf dem Bogen, alles andere alphabetisch. Ein Klick auf den Namen eines Talents, Zaubers, einer Liturgie oder Kampftechnik öffnet das Item mit Beschreibung und Regeltext.
 
 Die Schritte eines Ziels bauen aufeinander auf (z. B. Kraftakt 5→6, dann 6→7). Angewendet wird deshalb immer von vorne. Die Bedienelemente:
 
@@ -58,7 +58,7 @@ Im Fenster kann man nach Einträgen **suchen** (1), ab drei Buchstaben auch in d
 
 ![Auswahlfenster mit Filtern nach Kategorie und Buch und den Details einer Zaubererweiterung](assets/request-picker.png)
 
-Geplante Einträge stehen im Tab unter **"Anfragen"**, mit ihren geschätzten AP-Kosten. Sortiert sind sie nach Art (Vor- und Nachteile, Sonderfertigkeiten, Magisches, Karmales) und darin alphabetisch, Erweiterungen stehen so direkt bei ihrem Zauber. Sie zählen in die verplanten AP mit und werden abgedunkelt, wenn die AP nicht reichen.
+Geplante Einträge stehen im Tab unter **"Anfragen"**, mit ihren geschätzten AP-Kosten. Sortiert sind sie nach Art (Vor- und Nachteile, Sonderfertigkeiten, Magisches, Karmales) und darin alphabetisch, Erweiterungen stehen so direkt bei ihrem Zauber. Sie zählen in die verplanten AP mit und werden abgedunkelt, wenn die AP nicht reichen. Ein Klick auf den Namen öffnet den Eintrag aus seinem Kompendium, z. B. um Voraussetzungen und Beschreibung nachzulesen.
 
 - **Papierflieger** (1): fragt den Eintrag beim SL an. Solange er dort liegt, lässt er sich nicht ändern, aber mit dem **Rückgängig-Pfeil** (2) zurückziehen.
 - **Mülleimer** (3): verwirft den Eintrag.

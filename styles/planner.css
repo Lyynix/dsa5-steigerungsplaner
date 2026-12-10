@@ -240,6 +240,17 @@
     cursor: pointer;
   }
 
+  /* Name that opens the item: looks like text, underlined on hover. */
+  & .planner-link {
+    color: inherit;
+    cursor: pointer;
+
+    /* Hovered. */
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
   /* Requests ----------------------------------------------------------------------------------- */
 
   /* Row of a catalog entry. max-height so it can collapse when discarded. */

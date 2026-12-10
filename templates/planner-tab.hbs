@@ -29,7 +29,7 @@
         <div class="row-section wrap skills lineheight tableOdd planner-request{{#if request.unaffordable}} planner-request-unaffordable{{/if}}">
             {{#if request.img}}<img class="planner-group-icon" src="{{request.img}}" alt="">{{/if}}
             <div class="planner-request-label">
-                {{request.label}}
+                <a class="planner-link" data-link data-uuid="{{request.uuid}}">{{request.label}}</a>
                 {{#if request.extensionMissing}}<i class="fas fa-triangle-exclamation planner-request-warning" data-tooltip="{{request.blockedReason}}"></i>{{/if}}
             </div>
             {{#if request.levels}}
@@ -102,7 +102,9 @@
         {{#each section.groups as |group|}}
         <div class="row-section wrap skills lineheight tableOdd" >
             {{#if group.icon}}<img class="planner-group-icon" src="{{group.icon}}" alt="">{{/if}}
-            <div class="planner-group-label">{{group.label}}</div>
+            <div class="planner-group-label">
+                {{#if (eq group.type "item")}}<a class="planner-link" data-action="itemEdit" data-item-id="{{group.key}}">{{group.label}}</a>{{else}}{{group.label}}{{/if}}
+            </div>
             <a class="planner-apply" data-plan-apply data-type="{{group.type}}" data-key="{{group.key}}" data-tooltip="{{localize 'STEIGERUNGSPLANER.Plan.Apply'}}">
                 <i class="fas fa-arrow-turn-left"></i>
             </a>
