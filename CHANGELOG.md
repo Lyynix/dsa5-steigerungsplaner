@@ -9,6 +9,7 @@ Alle wichtigen Änderungen am Steigerungsplaner. Das Format orientiert sich an [
 
 ### Geändert
 - **Gleiche Reihenfolge überall:** Der Planer-Tab zeigt die Abschnitte jetzt in derselben festen Reihenfolge wie „Wert planen“ und die SL-Übersicht, statt in der Reihenfolge, in der geplant wurde. Darin stehen Eigenschaften und Basiswerte wie auf dem Charakterbogen, alles andere alphabetisch ([#56](https://github.com/Lyynix/dsa5-steigerungsplaner/issues/56)).
+- **Drachenleder und andere moderne Skins:** Die Badges im Charakterbogen sitzen jetzt auf der Ecke des Wertfelds, statt das „+“ zu verdecken, und sind bei Eigenschaften und Basiswerten wieder sichtbar. Das Rot beim Verwerfen nutzt im Dark-Theme das hellere Rot des Systems, und die Kacheln der SL-Übersicht sind dort wieder lesbar ([#61](https://github.com/Lyynix/dsa5-steigerungsplaner/issues/61)).
 
 ## 14.0.0 – 2026-10-11
 

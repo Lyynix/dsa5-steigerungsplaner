@@ -11,6 +11,8 @@ import PlannerLimits from '../plan/limits.js';
 
 const BADGE_CLASS = 'steigerungsplaner-badge';
 const DECREASE_CLASS = 'steigerungsplaner-badge-decrease';
+const CORNER_CLASS = 'steigerungsplaner-badge-corner';
+const PILL_CLASS = 'steigerungsplaner-badge-pill';
 
 /** The badges. */
 export default class PlannerBadges {
@@ -20,6 +22,7 @@ export default class PlannerBadges {
    */
   static decorate(sheet) {
     sheet.element.querySelectorAll(`.${BADGE_CLASS}`).forEach((el) => el.remove());
+    sheet.element.querySelectorAll(`.${PILL_CLASS}`).forEach((el) => el.classList.remove(PILL_CLASS));
 
     const groups = PlannerData.getGroups(sheet.actor);
     if (!groups.size) return;
@@ -46,7 +49,13 @@ export default class PlannerBadges {
         badge.dataset.tooltip += `<br><br>${limit.hint}`;
       }
 
-      if (type === 'attribute' || type === 'point' || type === 'permanentLoss') {
+      const pill = this.#pillOf(el);
+      if (pill) {
+        // A pill clips its content and only shows the "+" on hover - the badge sits on its corner.
+        badge.classList.add(CORNER_CLASS);
+        pill.classList.add(PILL_CLASS);
+        pill.appendChild(badge);
+      } else if (type === 'attribute' || type === 'point' || type === 'permanentLoss') {
         // The attribute and base stat rows have no room next to the "+" - the badge floats above
         // the icon, in the room .char-row-header .header-label keeps free for it.
         badge.classList.add('steigerungsplaner-badge-above');
@@ -56,5 +65,18 @@ export default class PlannerBadges {
         el.insertAdjacentElement('beforebegin', badge);
       }
     }
+  }
+
+  /**
+   * The field the "+" sits in, if the system draws "-", value and "+" as one pill (dsa5.css). The
+   * attribute and base stat fields always are pills, the item fields only in the modern skins.
+   * @param {HTMLElement} el  The "+".
+   * @returns {HTMLElement|null}
+   */
+  static #pillOf(el) {
+    const field = el.parentElement;
+    if (field.matches('.dsa-pill-stepper')) return field;
+    const pillSkin = document.body.matches('.dsa5-modern, .dsa5-immersive');
+    return pillSkin && field.matches(':is(.skill-value, .advanceOntop):has(> input)') ? field : null;
   }
 }
