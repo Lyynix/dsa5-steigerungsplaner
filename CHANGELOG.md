@@ -4,6 +4,8 @@ Alle wichtigen Änderungen am Steigerungsplaner. Das Format orientiert sich an [
 
 ## Unveröffentlicht
 
+## 14.1.0 – 2026-12-10
+
 ### Hinzugefügt
 - **Namen im Planer-Tab klickbar:** Ein Klick auf den Namen eines geplanten Talents, Zaubers, einer Liturgie oder Kampftechnik öffnet das Item des Charakters, bei Einträgen aus dem Katalog das Item aus dem Kompendium. So lassen sich Beschreibung und Voraussetzungen nachlesen, ohne in der Bibliothek zu suchen ([#60](https://github.com/Lyynix/dsa5-steigerungsplaner/issues/60)).
 
