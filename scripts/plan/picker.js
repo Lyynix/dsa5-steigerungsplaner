@@ -6,21 +6,6 @@
 
 import PlannerController from './controller.js';
 
-/** Section ids in the sheet's order; unknown ones go last. */
-const SECTION_ORDER = [
-  'characteristics',
-  'points',
-  'skill-body',
-  'skill-social',
-  'skill-nature',
-  'skill-knowledge',
-  'skill-trade',
-  'combat',
-  'magic',
-  'religion',
-  'other',
-];
-
 /** Minimum distance to the window's edges, in px. */
 const MARGIN = 8;
 
@@ -59,7 +44,7 @@ export default class PlannerPicker {
     list.className = 'picker-list';
 
     // Built with textContent rather than an HTML string - item names are user-editable.
-    for (const [section, targets] of this.#group(PlannerController.candidateTargets(sheet.actor))) {
+    for (const [section, targets] of this.#group(sheet.actor, PlannerController.candidateTargets(sheet.actor))) {
       const heading = document.createElement('li');
       heading.className = 'picker-section';
       heading.textContent = section.label;
@@ -130,22 +115,21 @@ export default class PlannerPicker {
   }
 
   /**
-   * Groups the targets by section, in SECTION_ORDER.
+   * Groups the targets by section, in the same order as the tab.
+   * @param {Actor} actor
    * @param {object[]} targets   From PlannerController.candidateTargets.
    * @returns {Array<[object, object[]]>} [section, targets] pairs.
    */
-  static #group(targets) {
+  static #group(actor, targets) {
     const sections = new Map();
     for (const target of targets) {
       if (!sections.has(target.section.id)) sections.set(target.section.id, [target.section, []]);
       sections.get(target.section.id)[1].push(target);
     }
 
-    const rank = (id) => {
-      const idx = SECTION_ORDER.indexOf(id);
-      return idx === -1 ? SECTION_ORDER.length : idx;
-    };
-    return [...sections.values()].sort((a, b) => rank(a[0].id) - rank(b[0].id));
+    const sorted = [...sections.values()].sort((a, b) => PlannerController.sectionRank(a[0].id) - PlannerController.sectionRank(b[0].id));
+    for (const [, sectionTargets] of sorted) sectionTargets.sort((a, b) => PlannerController.compareTargets(actor, a, b));
+    return sorted;
   }
 
   /**

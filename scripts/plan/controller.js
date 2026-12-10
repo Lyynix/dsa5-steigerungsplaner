@@ -8,6 +8,24 @@ import { ADVANCE_FCTS, REFUND_FCTS } from '../config.js';
 import PlannerData from './data.js';
 import PlannerPhase from '../phase.js';
 
+/** Section ids in the sheet's order, see sectionFor. Sections not listed go last. */
+const SECTION_ORDER = [
+  'characteristics',
+  'points',
+  'skill-body',
+  'skill-social',
+  'skill-nature',
+  'skill-knowledge',
+  'skill-trade',
+  'combat',
+  'magic',
+  'religion',
+  'other',
+];
+
+/** Base stats and rebuys in the sheet's order, each rebuy after its energy. */
+const POINT_ORDER = ['point:wounds', 'point:astralenergy', 'permanentLoss:astralenergy', 'point:karmaenergy', 'permanentLoss:karmaenergy'];
+
 /** The plan's logic. All methods are static and work on the actor's flags. */
 export default class PlannerController {
   /**
@@ -169,6 +187,39 @@ export default class PlannerController {
   }
 
   /**
+   * A section's place in SECTION_ORDER, for sorting.
+   * @param {string} id
+   * @returns {number}
+   */
+  static sectionRank(id) {
+    const idx = SECTION_ORDER.indexOf(id);
+    return idx === -1 ? SECTION_ORDER.length : idx;
+  }
+
+  /**
+   * Sort order of targets within a section: attributes and base stats as on the sheet, everything
+   * else by name.
+   * @param {Actor} actor
+   * @param {{type: string, key: string, label: string}} a
+   * @param {{type: string, key: string, label: string}} b
+   * @returns {number}
+   */
+  static compareTargets(actor, a, b) {
+    return this.#sheetRank(actor, a) - this.#sheetRank(actor, b) || a.label.localeCompare(b.label, game.i18n.lang);
+  }
+
+  /**
+   * A target's place on the sheet, for attributes and base stats.
+   * @param {Actor} actor
+   * @param {{type: string, key: string}} target
+   * @returns {number} Number.MAX_SAFE_INTEGER for everything else, so it sorts by name.
+   */
+  static #sheetRank(actor, { type, key }) {
+    const rank = type === 'attribute' ? Object.keys(actor.system.characteristics ?? {}).indexOf(key) : POINT_ORDER.indexOf(`${type}:${key}`);
+    return rank === -1 ? Number.MAX_SAFE_INTEGER : rank;
+  }
+
+  /**
    * The target's icon: the item's own, the attribute's d20, or a hand-picked one for base stats.
    * @param {Actor} actor
    * @param {string} type
@@ -305,7 +356,6 @@ export default class PlannerController {
 
     // Spell extensions have a talentValue too, but as a plain number - hence `.value`.
     const items = actor.items.filter((item) => item.system.talentValue?.value !== undefined);
-    items.sort((a, b) => a.name.localeCompare(b.name));
     for (const item of items) targets.push(['item', item.id]);
 
     return targets

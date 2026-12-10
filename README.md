@@ -29,7 +29,7 @@ Wird ein Wert direkt gesetzt (Strg+Enter oder mit ausgeschalteter Einstellung), 
 
 ## Im Steigerungsplaner-Tab
 
-Oben steht, wie viele AP **frei** und wie viele schon **verplant** sind. Darunter alle geplanten Schritte, gruppiert wie im Talente-Tab (Körper-, Gesellschafts-, Natur-, Wissens- und Handwerkstalente, Kampftechniken, Zauber, Liturgien, Eigenschaften, Basiswerte, Sonstige).
+Oben steht, wie viele AP **frei** und wie viele schon **verplant** sind. Darunter alle geplanten Schritte, in Abschnitten wie auf dem Charakterbogen (Eigenschaften, Basiswerte, Körper-, Gesellschafts-, Natur-, Wissens- und Handwerkstalente, Kampftechniken, Zauber, Liturgien, Sonstige). Eigenschaften und Basiswerte stehen darin wie auf dem Bogen, alles andere alphabetisch.
 
 Die Schritte eines Ziels bauen aufeinander auf (z. B. Kraftakt 5→6, dann 6→7). Angewendet wird deshalb immer von vorne. Die Bedienelemente:
 
